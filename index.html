@@ -2097,6 +2097,25 @@
 
   document.getElementById("changeNick").addEventListener("click", function () { openGate(true); });
 
+  // Phones often keep the page open in the background. When she comes back
+  // after 15+ minutes away, show a fresh greeting and today's side quest.
+  const AWAY_MS = 15 * 60 * 1000;
+  let hiddenAt = null;
+  function refreshAfterAway() {
+    if (hiddenAt === null) return;
+    const away = Date.now() - hiddenAt;
+    hiddenAt = null;
+    if (away < AWAY_MS || !profile || !gate.hidden) return;
+    showGreeting();
+    renderBonus();
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") hiddenAt = Date.now();
+    else refreshAfterAway();
+  });
+  window.addEventListener("pagehide", function () { hiddenAt = Date.now(); });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) refreshAfterAway(); });
+
   if (profile && profile.nickname) {
     showGreeting();
   } else {
