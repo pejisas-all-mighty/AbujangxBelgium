@@ -1950,7 +1950,7 @@
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         const ok = QUESTIONS.every(function (item, i) { return item.check(inputs[i].value); });
-        if (!ok) { err.textContent = "Access denied! Hmm, are you an impostor? hihi"; return; }
+        if (!ok) { err.textContent = "Access denied! Hmm, are you an impostor? 🤨"; return; }
         gateStep(3);
       });
       setTimeout(function () { inputs[0].focus(); }, 60);
